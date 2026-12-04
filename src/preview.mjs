@@ -1,6 +1,7 @@
 import {addLocalArt} from './local-art.mjs';
 import {Application,Graphics,Container} from 'pixi.js';
 import {WIDTH,HEIGHT,TILE,rooms,objects,seats,desks,Headquarters,route} from './headquarters.mjs';
+async function main(){
 const app=new Application();await app.init({width:WIDTH*TILE,height:HEIGHT*TILE,antialias:false,resolution:1,background:0xD4EAB0});document.querySelector('#floor').append(app.canvas);
 const floor=new Graphics(),furniture=new Graphics(),season=new Graphics(),people=new Container();app.stage.addChild(floor,furniture,season,people);
 const rect=(g,x,y,w,h,c)=>g.rect(x,y,w,h).fill(c);
@@ -24,3 +25,6 @@ document.querySelector('#season').onclick=()=>{h.season.christmas=!h.season.chri
 app.ticker.add(t=>{const dt=t.deltaMS/1000;elapsed+=dt;lights.clear();for(let i=0;i<leds.length;i++){const [x,y]=leds[i];rect(lights,x,y,3,3,(Math.floor(elapsed*3)+i)%4?0x6BCF7F:0xFFD93D);}
 season.clear();if(h.season.christmas){const x=28*TILE,y=39*TILE;for(let j=0;j<4;j++)rect(season,x+28-j*6,y+j*10,8+j*12,10,0x6BCF7F);rect(season,x+29,y+40,6,12,0x8B6F47);if(h.season.snow)for(let i=0;i<60;i++)rect(season,(i*97)%app.screen.width,Math.floor((i*53+elapsed*18)%app.screen.height),2,2,0xFFFDF5);}
 if(!target&&path.length)target=path.shift();if(target){const tx=target[0]*TILE+4,ty=target[1]*TILE+4,dx=tx-avatar.x,dy=ty-avatar.y,d=Math.hypot(dx,dy);if(d<=80*dt){avatar.position.set(tx,ty);a.position=target;target=null;if(!path.length&&!returning){returning=true;path=h.homeTarget('Prime')??[];}}else{avatar.x+=dx/d*80*dt;avatar.y+=dy/d*80*dt;}sprite(Math.floor(elapsed*8)%4);}else sprite(0);});
+
+}
+main().catch(error=>{console.error('Preview initialization failed',error);});
