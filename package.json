@@ -1,0 +1,17 @@
+{
+  "name": "prime-tech-headquarters-pro",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "pixi.js": "^8.5.1"
+  },
+  "devDependencies": {
+    "vite": "^5.4.8"
+  }
+}
