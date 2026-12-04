@@ -1,10 +1,10 @@
 // Native tile-space model; renderer adapter must be validated against Marauder.
-export const TILE=32, MAX_AGENTS=12, WIDTH=64, HEIGHT=44;
+export const TILE=32, MAX_AGENTS=12, WIDTH=66, HEIGHT=44;
 export const rooms=[
 {id:'server',x:1,y:1,w:30,h:20,doors:[[15,20]]},
 {id:'conference',x:33,y:1,w:18,h:12,doors:[[41,12]]},
 {id:'prime',x:53,y:1,w:10,h:12,doors:[[57,12]]},
-...Array.from({length:4},(_,i)=>({id:'office'+(i+1),x:33+i*7,y:15,w:7,h:9,doors:[[36+i*7,23]]})),
+...Array.from({length:4},(_,i)=>({id:'office'+(i+1),x:33+i*8,y:15,w:7,h:9,doors:[[36+i*8,23]]})),
 {id:'workspace',x:1,y:23,w:30,h:20,doors:[[15,23],[30,32]]},
 {id:'recreation',x:33,y:27,w:18,h:16,doors:[[41,27]]},
 {id:'facilities',x:53,y:27,w:10,h:16,doors:[[57,27]]}
@@ -19,7 +19,7 @@ export const seats=[...Array.from({length:6},(_,i)=>[38+i,4]),...Array.from({len
 export const desks=[];
 function desk(id,x,y){add(id,'desk',x,y,2,1);desks.push({id,seat:[x,y+1]});}
 desk('prime-desk',56,5);
-for(let i=0;i<4;i++)desk('private-'+i,35+i*7,18);
+for(let i=0;i<4;i++)desk('private-'+i,35+i*8,18);
 for(let i=0;i<7;i++)desk('work-'+i,4+(i%4)*6,27+Math.floor(i/4)*6);
 add('reception','reception',3,39,4,2);
 add('command','command',19,39,7,2);
