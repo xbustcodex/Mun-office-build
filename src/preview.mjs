@@ -1,3 +1,4 @@
+import {addLocalArt} from './local-art.mjs';
 import {Application,Graphics,Container} from 'pixi.js';
 import {WIDTH,HEIGHT,TILE,rooms,objects,seats,desks,Headquarters,route} from './headquarters.mjs';
 const app=new Application();await app.init({width:WIDTH*TILE,height:HEIGHT*TILE,antialias:false,resolution:1,background:0xD4EAB0});document.querySelector('#floor').append(app.canvas);
@@ -12,6 +13,7 @@ else if(o.type==='desk'){rect(furniture,x+3,y+3,w-6,h-6,0xE5C896);rect(furniture
 else if(o.type==='conference'){rect(furniture,x+4,y+4,w-8,h-8,0xE5C896);}
 else {rect(furniture,x+4,y+4,w-8,h-8,0xF4E9C7);}}
 for(const [x,y] of [...seats,...desks.map(d=>d.seat)]){rect(furniture,x*TILE+8,y*TILE+8,16,16,0x3D2E4A);rect(furniture,x*TILE+10,y*TILE+10,12,10,0x6B5878);}
+const art=new Container();app.stage.addChildAt(art,2);await addLocalArt(art,objects,TILE);
 const lights=new Graphics();app.stage.addChildAt(lights,2);
 const h=new Headquarters();h.sync([{id:'Prime',status:'idle'}]);const avatar=new Graphics();people.addChild(avatar);
 let path=[],target=null,returning=false,elapsed=0;const a=h.agents.get('Prime');avatar.position.set(a.position[0]*TILE+4,a.position[1]*TILE+4);
