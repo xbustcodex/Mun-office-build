@@ -17,14 +17,14 @@ for(const [x,y] of [...seats,...desks.map(d=>d.seat)]){rect(furniture,x*TILE+8,y
 const art=new Container();app.stage.addChildAt(art,2);await addLocalArt(art,objects,TILE);
 const lights=new Graphics();app.stage.addChildAt(lights,2);
 const h=new Headquarters();h.sync([{id:'Prime',status:'idle'}]);const avatar=new Graphics();people.addChild(avatar);
-let path=[],target=null,returning=false,elapsed=0;const a=h.agents.get('Prime');avatar.position.set(a.position[0]*TILE+4,a.position[1]*TILE+4);
+let elapsed=0,step=0;const a=h.agents.get('Prime');avatar.position.set(a.position[0]*TILE+4,a.position[1]*TILE+4);
 function sprite(frame){avatar.clear();rect(avatar,6,3,12,10,0x1A1320);rect(avatar,8,5,8,7,0xE5C896);rect(avatar,7,4,10,3,0x3D2E4A);rect(avatar,6,13,12,7,0x4ECDC4);rect(avatar,8,20,3,3-(frame===1?1:0),0x1A1320);rect(avatar,14,20,3,3-(frame===3?1:0),0x1A1320);}
 sprite(0);
-document.querySelector('#meeting').onclick=()=>{if(target||path.length)return;path=h.meetingTargets()[0].path??[];returning=false;};
+document.querySelector('#meeting').onclick=()=>{if(!h.meeting)h.beginMeeting({Prime:'Coordinate headquarters'});};
 document.querySelector('#season').onclick=()=>{h.season.christmas=!h.season.christmas;};
 app.ticker.add(t=>{const dt=t.deltaMS/1000;elapsed+=dt;lights.clear();for(let i=0;i<leds.length;i++){const [x,y]=leds[i];rect(lights,x,y,3,3,(Math.floor(elapsed*3)+i)%4?0x6BCF7F:0xFFD93D);}
 season.clear();if(h.season.christmas){const x=28*TILE,y=39*TILE;for(let j=0;j<4;j++)rect(season,x+28-j*6,y+j*10,8+j*12,10,0x6BCF7F);rect(season,x+29,y+40,6,12,0x8B6F47);if(h.season.snow)for(let i=0;i<60;i++)rect(season,(i*97)%app.screen.width,Math.floor((i*53+elapsed*18)%app.screen.height),2,2,0xFFFDF5);}
-if(!target&&path.length)target=path.shift();if(target){const tx=target[0]*TILE+4,ty=target[1]*TILE+4,dx=tx-avatar.x,dy=ty-avatar.y,d=Math.hypot(dx,dy);if(d<=80*dt){avatar.position.set(tx,ty);a.position=target;target=null;if(!path.length&&!returning){returning=true;path=h.homeTarget('Prime')??[];}}else{avatar.x+=dx/d*80*dt;avatar.y+=dy/d*80*dt;}sprite(Math.floor(elapsed*8)%4);}else sprite(0);});
+step+=dt;if(step>=0.4){step%=0.4;h.tick();}const tx=a.position[0]*TILE+4,ty=a.position[1]*TILE+4,dx=tx-avatar.x,dy=ty-avatar.y,d=Math.hypot(dx,dy);if(d<=80*dt){avatar.position.set(tx,ty);sprite(0);}else{avatar.x+=dx/d*80*dt;avatar.y+=dy/d*80*dt;sprite(Math.floor(elapsed*8)%4);}document.querySelector('#meeting').disabled=!!h.meeting;document.querySelector('#meeting').textContent=h.meeting?.phase??'Conference route';});
 
 }
 main().catch(error=>{console.error('Preview initialization failed',error);});
